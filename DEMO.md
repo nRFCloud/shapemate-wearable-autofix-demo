@@ -15,8 +15,8 @@ This repo contains fake firmware for the "ShapeMate" fitness tracker. It has thr
 Fork this repo on GitHub, then clone your fork:
 
 ```bash
-git clone https://github.com/<your-username>/shapemate-bug.git
-cd shapemate-bug
+git clone https://github.com/<your-username>/shapemate-wearable.git
+cd shapemate-wearable
 ```
 
 ### 2. Configure the Memfault MCP server
