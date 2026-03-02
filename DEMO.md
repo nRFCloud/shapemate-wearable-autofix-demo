@@ -31,7 +31,7 @@ Replace `<YOUR_MEMFAULT_API_KEY>` with a Basic Auth User API Key. You can find t
 
 ### 3. Look up the current issue IDs
 
-Issue IDs may change between Memfault environments. Find the issues for `gatt_send_next_pkt`, `send_fitness_data_to_companion` and `check_shortcut` and copy their IDs from the URL. For instance
+Issue IDs may change between demo data refreshes. Find the issues for `gatt_send_next_pkt`, `send_fitness_data_to_companion` and `check_shortcut` and copy their IDs from the URL. For instance
 
 ## The Demo
 
