@@ -75,12 +75,9 @@ claude
 
 ## Resetting the Demo
 
-To reset the repo back to the buggy state after PRs have been merged:
+Main is protected — PRs cannot be merged. To reset after a demo, close the open PRs and delete their branches:
 
 ```bash
-git checkout main
-git reset --hard origin/main
-git push --force
+gh pr list --state open
+gh pr close <PR_NUMBER> --delete-branch
 ```
-
-Or simply re-fork from the upstream repo.
