@@ -1,6 +1,6 @@
 # ShapeMate Fitness Tracker Firmware
 
-Embedded firmware for the ShapeMate wearable fitness tracker, built on Zephyr RTOS.
+Embedded firmware for the ShapeMate wearable fitness tracker, built on Zephyr RTOS targeting the Nordic nRF5340 SoC.
 
 ## Overview
 
@@ -67,9 +67,14 @@ Key settings in `prj.conf`:
 
 ## Hardware
 
+- Nordic nRF5340 SoC (dual-core Arm Cortex-M33)
 - Heart rate sensor (I2C/SPI)
 - 3-axis accelerometer
 - 3-axis gyroscope
 - Internal flash (1 MB partition, 4 KB blocks)
-- BLE radio (peripheral mode)
+- BLE radio (peripheral mode, nRF5340 network core)
 - Button inputs for menu navigation
+
+---
+
+*This is a demonstration repository. The firmware and hardware descriptions are illustrative and not intended for production use.*
