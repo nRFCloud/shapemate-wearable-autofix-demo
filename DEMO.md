@@ -15,52 +15,23 @@ This repo contains fake firmware for the "ShapeMate" fitness tracker. It has thr
 Fork this repo on GitHub, then clone your fork:
 
 ```bash
-git clone https://github.com/<your-username>/shapemate-wearable.git
+git clone https://github.com/nRFCloud/shapemate-wearable.git
 cd shapemate-wearable
 ```
 
 ### 2. Configure the Memfault MCP server
 
-Create `.claude/settings.json` in the repo root:
-
 ```bash
-mkdir -p .claude
-cat > .claude/settings.json << 'EOF'
-{
-  "mcpServers": {
-    "memfault": {
-      "type": "sse",
-      "url": "https://mcp.memfault.com/sse",
-      "headers": {
-        "Authorization": "Basic <YOUR_MEMFAULT_API_KEY>"
-      }
-    }
-  }
-}
-EOF
+claude mcp add memfault \
+--transport http https://demo-api.memfault.com/api/v0/organizations/acme-inc/projects/shapemate/mcp \
+--header "Authorization: Basic <YOUR_MEMFAULT_API_KEY>"
 ```
 
-Replace `<YOUR_MEMFAULT_API_KEY>` with a base64-encoded Memfault project key. You can find this in **Memfault > Settings > General > Project Key**.
+Replace `<YOUR_MEMFAULT_API_KEY>` with a Basic Auth User API Key. You can find this by logging into Demo with the `francois` account in 1password under the profile. Enable developer mode (command+shift+d) to show "Copy as Basic Auth Token"
 
 ### 3. Look up the current issue IDs
 
-Issue IDs may change between Memfault environments. Open Claude Code and find the issues you'll demo:
-
-```bash
-claude
-```
-
-Then ask:
-
-> "List open Memfault issues"
-
-You should see three issues. Note the IDs for:
-
-| Issue title | Type |
-|-------------|------|
-| Assert at `gatt_send_next_pkt` | Assert |
-| Assert at `send_fitness_data_to_companion` | Assert |
-| Hard Fault at `check_shortcut` | Hard Fault |
+Issue IDs may change between Memfault environments. Find the issues for `gatt_send_next_pkt`, `send_fitness_data_to_companion` and `check_shortcut` and copy their IDs from the URL. For instance
 
 ## The Demo
 
@@ -94,18 +65,6 @@ claude
 2. Compare severity (device count, trace count, fault type)
 3. Rank them and explain the reasoning
 4. Fix the most critical one and open a PR
-
-### Flow 3: Open-ended investigation
-
-**Prompt:**
-
-> "Our ShapeMate devices have been experiencing increased crash rates. Can you look at the open Memfault issues and figure out what's going on?"
-
-**What happens:** Claude will:
-1. Query Memfault for open issues
-2. Pull traces and analyze crash patterns
-3. Identify that all three bugs were introduced in firmware v1.1.0
-4. Provide a summary of root causes and recommended fixes
 
 ## Talking Points
 
