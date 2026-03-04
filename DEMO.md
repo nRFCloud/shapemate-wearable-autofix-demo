@@ -27,7 +27,12 @@ claude mcp add memfault \
 --header "Authorization: Basic <YOUR_MEMFAULT_API_KEY>"
 ```
 
-Replace `<YOUR_MEMFAULT_API_KEY>` with a Basic Auth User API Key. You can find this by logging into [Demo](https://demo.memfault.com/login-sales) with the [`francois` account in 1password](https://start.1password.com/open/i?a=RVHYDAXE4NADPPTY6PYY3E63WM&v=q5w73gekq5fvrcl42qouqruw5q&i=ochvre5krrcj7mgxfqvm453uuq&h=my.1password.com) under the profile. Enable developer mode (command+shift+d) to show "Copy as Basic Auth Token"
+Replace `<YOUR_MEMFAULT_API_KEY>` with a Basic Auth User API Key. You can find this by logging into [Demo](https://demo.memfault.com/login-sales) with the [`francois` account in 1password](https://start.1password.com/open/i?a=RVHYDAXE4NADPPTY6PYY3E63WM&v=q5w73gekq5fvrcl42qouqruw5q&i=ochvre5krrcj7mgxfqvm453uuq&h=my.1password.com) under the profile. 
+
+❗❗❗ Enable developer mode (command+shift+d) to show "Copy as Basic Auth Token" ❗❗❗
+
+<img width="3284" height="1906" alt="image" src="https://github.com/user-attachments/assets/586ddfdb-73c5-405a-a5ab-18e117067abf" />
+
 
 ### 3. Look up the current issue IDs
 
