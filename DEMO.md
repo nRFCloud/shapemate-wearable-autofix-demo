@@ -54,7 +54,22 @@ claude
 4. Identify the bug and write a fix
 5. Create a branch and open a PR on GitHub
 
-### Flow 2: Triage multiple issues at once
+### Flow 2: Find and fix the most impactful issue
+
+**Prompt:**
+
+> "Tell me about the most impactful issue and open a PR with a fix."
+
+**What happens:** Claude will:
+1. List all open issues from Memfault, sorted by trace count
+2. Identify the highest-impact issue based on trace count and affected devices
+3. Fetch traces and stacktraces to understand the root cause
+4. Find the corresponding source files and write a fix
+5. Create a branch and open a PR on GitHub
+
+**Why this is cool:** The developer doesn't need to know any issue IDs or even look at the Memfault dashboard. Claude autonomously finds the most impactful crash across the entire fleet and fixes it.
+
+### Flow 3: Triage multiple issues at once
 
 **Prompt:**
 
