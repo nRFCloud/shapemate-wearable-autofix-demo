@@ -37,7 +37,9 @@ static void action_show_heartrate(void)
 
 static void check_shortcut(int slot)
 {
-	shortcuts[slot]();
+	if (shortcuts[slot] != NULL) {
+		shortcuts[slot]();
+	}
 }
 
 static void button_clicked(void)
