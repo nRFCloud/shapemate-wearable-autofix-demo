@@ -93,7 +93,9 @@ void main(void)
 			state.last_fitness_collect = now;
 		}
 
-		send_char_notify(state.conn_handle);
+		if (state.ble_connected) {
+			send_char_notify(state.conn_handle);
+		}
 
 		if ((now - state.last_sync) >= SYNC_INTERVAL_MS) {
 			sync_to_companion();
