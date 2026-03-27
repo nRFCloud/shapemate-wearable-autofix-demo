@@ -8,6 +8,7 @@
 #include <zephyr/logging/log.h>
 #include <memfault/components.h>
 #include <string.h>
+#include <errno.h>
 
 #include "flash_fs.h"
 
@@ -28,6 +29,11 @@ void flash_fs_init(void)
 
 int flash_fs_write(const uint8_t *data, size_t len)
 {
+	if (data == NULL || len == 0) {
+		LOG_ERR("flash_fs_write called with invalid args (data=%p, len=%zu)", data, len);
+		return -EINVAL;
+	}
+
 	if (len > sizeof(flash_storage)) {
 		len = sizeof(flash_storage);
 	}
