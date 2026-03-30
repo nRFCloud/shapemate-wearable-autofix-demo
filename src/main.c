@@ -44,12 +44,30 @@ static void on_ble_disconnected(void)
 
 static void collect_fitness_data(void)
 {
+	static bool in_progress;
 	struct fitness_sample sample;
 
-	fitness_read_sensors(&sample);
-	write_fitness_data_to_flash(&sample);
+	if (in_progress) {
+		LOG_WRN("collect_fitness_data re-entered, skipping");
+		return;
+	}
+	in_progress = true;
 
-	LOG_DBG("Stored fitness data to flash");
+	int rc = fitness_read_sensors(&sample);
+	if (rc != 0) {
+		LOG_WRN("Sensor read failed (rc=%d), skipping collection", rc);
+		in_progress = false;
+		return;
+	}
+
+	rc = write_fitness_data_to_flash(&sample);
+	if (rc != 0) {
+		LOG_WRN("Flash write failed (rc=%d)", rc);
+	} else {
+		LOG_DBG("Stored fitness data to flash");
+	}
+
+	in_progress = false;
 }
 
 static void sync_to_companion(void)

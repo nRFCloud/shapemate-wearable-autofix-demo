@@ -22,7 +22,7 @@ void fitness_data_manager_init(void)
 	LOG_INF("Sensor array initialized (heart rate, accelerometer, gyroscope)");
 }
 
-void fitness_read_sensors(struct fitness_sample *sample)
+int fitness_read_sensors(struct fitness_sample *sample)
 {
 	memset(sample, 0, sizeof(*sample));
 	sample->timestamp = (uint32_t)(k_uptime_get() / 1000);
@@ -31,6 +31,7 @@ void fitness_read_sensors(struct fitness_sample *sample)
 	sample->steps = total_steps;
 
 	LOG_INF("Collecting fitness data, 5-minute interval");
+	return 0;
 }
 
 int write_fitness_data_to_flash(const struct fitness_sample *sample)

@@ -16,7 +16,7 @@ struct fitness_sample {
 };
 
 void fitness_data_manager_init(void);
-void fitness_read_sensors(struct fitness_sample *sample);
+int fitness_read_sensors(struct fitness_sample *sample);
 int write_fitness_data_to_flash(const struct fitness_sample *sample);
 
 #endif
