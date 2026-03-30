@@ -6,6 +6,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <memfault/components.h>
+#include <stdlib.h>
 
 #include "app/main.h"
 #include "ble/gatt_service.h"
@@ -63,7 +64,14 @@ static void sync_to_companion(void)
 	size_t buf_len;
 
 	prepare_for_sync(&buf, &buf_len);
+
+	if (buf == NULL) {
+		LOG_ERR("Failed to allocate sync buffer");
+		return;
+	}
+
 	hourly_fitness_data_upload(buf, buf_len, state.conn_handle);
+	free(buf);
 }
 
 static void update_ui(void)
